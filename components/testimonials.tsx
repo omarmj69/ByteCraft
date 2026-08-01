@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
+import { Parallax } from "@/components/parallax";
 
 const TESTIMONIALS = {
   en: [
@@ -83,10 +85,16 @@ export function Testimonials() {
 
   return (
     <section className="relative overflow-hidden py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[400px] w-[600px] -translate-x-1/2 rounded-full bg-accent-2/10 blur-[150px]"
-      />
+      <Parallax
+        from={-80}
+        to={60}
+        className="pointer-events-none absolute left-1/2 top-0 -z-10 -translate-x-1/2"
+      >
+        <div
+          aria-hidden="true"
+          className="h-[400px] w-[600px] rounded-full bg-accent-2/10 blur-[150px]"
+        />
+      </Parallax>
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={locale === "ar" ? "الشهادات" : "Testimonials"}
@@ -97,7 +105,8 @@ export function Testimonials() {
           }
         />
 
-        <div className="glass mt-14 rounded-3xl p-8 sm:p-12">
+        <Reveal direction="zoom" duration={800}>
+          <div className="glass mt-14 rounded-3xl p-8 sm:p-12">
           <Quote className="h-10 w-10 text-primary/40" />
           <div className="mt-4 flex gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -138,7 +147,8 @@ export function Testimonials() {
               </button>
             </div>
           </div>
-        </div>
+          </div>
+        </Reveal>
 
         <div className="mt-6 flex justify-center gap-2">
           {testimonials.map((_, i) => (

@@ -19,11 +19,11 @@ export default function Page() {
         <Hero />
         <Stats />
         <Services />
-        <CostCalculator />
         <Portfolio />
         <Process />
         <WhyChooseUs />
         <Testimonials />
+        <CostCalculator />
         <Faq />
         <Contact />
       </main>

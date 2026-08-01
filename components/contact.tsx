@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Mail, MapPin, MessageCircle, Send, Check } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
 import { GitHubIcon, LinkedInIcon, XIcon } from "@/components/social-icons";
+import { Reveal } from "@/components/reveal";
 
 const CONTACT_DETAILS = {
   en: [
@@ -84,6 +85,7 @@ export function Contact() {
 
       <div className="mt-14 grid gap-6 lg:grid-cols-[1fr_1.4fr]">
         {/* Details */}
+        <Reveal direction="right" delay={100} className="min-w-0">
         <div className="space-y-4">
           {contactDetails.map((item) => {
             const content = (
@@ -126,8 +128,10 @@ export function Contact() {
             </div>
           </div>
         </div>
+        </Reveal>
 
         {/* Form */}
+        <Reveal direction="left" delay={200} className="min-w-0">
         <form
           onSubmit={handleSubmit}
           className="glass space-y-5 rounded-3xl p-6 sm:p-8"
@@ -214,6 +218,7 @@ export function Contact() {
             )}
           </button>
         </form>
+        </Reveal>
       </div>
     </section>
   );

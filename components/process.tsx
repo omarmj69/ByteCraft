@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
 
 const STEPS = {
   en: [
@@ -117,8 +118,11 @@ export function Process() {
         />
         <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-7 lg:gap-4">
           {steps.map((step, i) => (
-            <li
+            <Reveal
               key={step.title}
+              as="li"
+              direction="up"
+              delay={i * 70}
               className="relative flex flex-col items-start lg:items-center lg:text-center"
             >
               <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-accent-2 text-primary-foreground shadow-lg shadow-primary/20">
@@ -131,7 +135,7 @@ export function Process() {
               <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground lg:px-1">
                 {step.desc}
               </p>
-            </li>
+            </Reveal>
           ))}
         </ol>
       </div>

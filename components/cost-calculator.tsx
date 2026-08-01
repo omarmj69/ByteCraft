@@ -15,6 +15,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
+import { Parallax } from "@/components/parallax";
 
 type ProjectType = {
   id: string;
@@ -255,10 +257,16 @@ export function CostCalculator() {
       id="calculator"
       className="relative scroll-mt-24 overflow-hidden py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 blur-[160px]"
-      />
+      <Parallax
+        from={-90}
+        to={50}
+        className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2"
+      >
+        <div
+          aria-hidden="true"
+          className="h-[500px] w-[700px] animate-glow-pulse rounded-full bg-primary/10 blur-[160px]"
+        />
+      </Parallax>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           eyebrow={locale === "ar" ? "حاسبة التكلفة" : "Cost Calculator"}
@@ -276,6 +284,7 @@ export function CostCalculator() {
 
         <div className="mt-14 grid gap-6 lg:grid-cols-[1.5fr_1fr]">
           {/* Controls */}
+          <Reveal direction="up" delay={100} className="min-w-0">
           <div className="glass space-y-8 rounded-3xl p-6 sm:p-8">
             {/* Project type */}
             <div>
@@ -415,9 +424,10 @@ export function CostCalculator() {
               </div>
             </div>
           </div>
+          </Reveal>
 
           {/* Summary */}
-          <div className="lg:sticky lg:top-24 lg:self-start">
+          <Reveal direction="up" delay={220} className="lg:sticky lg:top-24 lg:self-start">
             <div className="glass overflow-hidden rounded-3xl">
               <div className="bg-gradient-to-br from-primary/15 to-accent-2/15 p-6 sm:p-8">
                 <p className="text-sm text-muted-foreground">
@@ -516,7 +526,7 @@ export function CostCalculator() {
                 </p>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

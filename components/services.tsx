@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
 
 const SERVICES = {
   en: [
@@ -136,19 +137,18 @@ export function Services() {
       />
 
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((service) => (
-          <div
-            key={service.title}
-            className="group glass rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40"
-          >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-accent-2/20 text-primary transition-colors group-hover:from-primary group-hover:to-accent-2 group-hover:text-primary-foreground">
-              <service.icon className="h-5 w-5" />
+        {items.map((service, i) => (
+          <Reveal key={service.title} direction="up" delay={(i % 4) * 90}>
+            <div className="group glass h-full rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-primary/20 to-accent-2/20 text-primary transition-colors group-hover:from-primary group-hover:to-accent-2 group-hover:text-primary-foreground">
+                <service.icon className="h-5 w-5" />
+              </div>
+              <h3 className="mt-5 text-base font-semibold">{service.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {service.description}
+              </p>
             </div>
-            <h3 className="mt-5 text-base font-semibold">{service.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              {service.description}
-            </p>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

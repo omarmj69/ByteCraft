@@ -1,6 +1,8 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { Reveal } from "@/components/reveal";
+import { Parallax } from "@/components/parallax";
 
 const STATS = {
   en: [
@@ -24,16 +26,22 @@ export function Stats() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div className="glass grid grid-cols-2 gap-6 rounded-3xl p-8 sm:p-10 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <div key={stat.label} className="text-center">
-            <p className="text-3xl font-semibold tracking-tight text-gradient sm:text-4xl">
-              {stat.value}
-            </p>
-            <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
-          </div>
+      <Parallax
+        from={30}
+        to={-30}
+        className="glass grid grid-cols-2 gap-6 rounded-3xl p-8 sm:p-10 lg:grid-cols-4"
+      >
+        {stats.map((stat, i) => (
+          <Reveal key={stat.label} direction="zoom" delay={i * 120}>
+            <div className="text-center">
+              <p className="text-3xl font-semibold tracking-tight text-gradient sm:text-4xl">
+                {stat.value}
+              </p>
+              <p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+            </div>
+          </Reveal>
         ))}
-      </div>
+      </Parallax>
     </section>
   );
 }

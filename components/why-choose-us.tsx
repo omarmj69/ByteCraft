@@ -10,6 +10,7 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
 
 const REASONS = {
   en: [
@@ -100,21 +101,24 @@ export function WhyChooseUs() {
       />
 
       <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {reasons.map((reason) => (
-          <div
+        {reasons.map((reason, i) => (
+          <Reveal
             key={reason.title}
-            className="glass flex gap-4 rounded-2xl p-6 transition-colors hover:border-primary/40"
+            direction={i % 2 === 0 ? "up" : "right"}
+            delay={(i % 3) * 90}
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <reason.icon className="h-5 w-5" />
+            <div className="glass flex h-full gap-4 rounded-2xl p-6 transition-colors hover:border-primary/40">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                <reason.icon className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-semibold">{reason.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                  {reason.desc}
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-base font-semibold">{reason.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                {reason.desc}
-              </p>
-            </div>
-          </div>
+          </Reveal>
         ))}
       </div>
     </section>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SectionHeading } from "@/components/section-heading";
+import { Reveal } from "@/components/reveal";
 
 const FAQS = {
   en: [
@@ -83,38 +84,40 @@ export function Faq() {
         {faqs.map((item, i) => {
           const isOpen = open === i;
           return (
-            <div key={item.q} className="glass overflow-hidden rounded-2xl">
-              <button
-                type="button"
-                onClick={() => setOpen(isOpen ? null : i)}
-                aria-expanded={isOpen}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
-              >
-                <span className="text-sm font-medium sm:text-base">
-                  {item.q}
-                </span>
-                <Plus
+            <Reveal key={item.q} direction="up" delay={i * 70}>
+              <div className="glass overflow-hidden rounded-2xl">
+                <button
+                  type="button"
+                  onClick={() => setOpen(isOpen ? null : i)}
+                  aria-expanded={isOpen}
+                  className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
+                >
+                  <span className="text-sm font-medium sm:text-base">
+                    {item.q}
+                  </span>
+                  <Plus
+                    className={cn(
+                      "h-4 w-4 shrink-0 text-primary transition-transform duration-300",
+                      isOpen && "rotate-45",
+                    )}
+                  />
+                </button>
+                <div
                   className={cn(
-                    "h-4 w-4 shrink-0 text-primary transition-transform duration-300",
-                    isOpen && "rotate-45",
+                    "grid transition-all duration-300 ease-in-out",
+                    isOpen
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0",
                   )}
-                />
-              </button>
-              <div
-                className={cn(
-                  "grid transition-all duration-300 ease-in-out",
-                  isOpen
-                    ? "grid-rows-[1fr] opacity-100"
-                    : "grid-rows-[0fr] opacity-0",
-                )}
-              >
-                <div className="overflow-hidden">
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
-                    {item.a}
-                  </p>
+                >
+                  <div className="overflow-hidden">
+                    <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">
+                      {item.a}
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           );
         })}
       </div>
